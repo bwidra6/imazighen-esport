@@ -80,9 +80,9 @@ const medals=['🥇','🥈','🥉'];
 function render(){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.mode===mode));
   const box=$('content');
-  if(!data||!data.modes||!data.modes[mode]){$('meta').textContent='المنصة خدامة — كتسناو أول نشر من المنظم';box.innerHTML='<p class="note">ما كاينة حتى نتائج منشورة بعد. رجع من بعد شوية 🏆</p>';return;}
+  if(!data||!data.modes||!data.modes[mode]){$('meta').textContent='المنصة خدامة — كتسناو أول نشر من المنظم';box.innerHTML='<p class="note">ما كاينة حتى نتائج منشورة بعد لهاد البطولة — يمكن الرابط غلط أو المنظم ما نشرش بعد. تأكد من الرابط أو رجع من بعد شوية 🏆</p>';return;}
   const m=data.modes[mode], rows=m.rows||[];
-  $('meta').textContent=(data.title?data.title+' · ':'')+(data.date?data.date+' · ':'')+m.label+' · '+m.matches+' ماتش';
+  $('meta').textContent=(data.title?data.title+' · ':'')+(data.organizer?'المنظم: '+data.organizer+' · ':'')+(data.date?data.date+' · ':'')+m.label+' · '+m.matches+' ماتش';
   if(data.updatedAt)$('updated').textContent='آخر تحديث: '+new Date(data.updatedAt).toLocaleString();
   let h='';
   if(rows.length>=3){
@@ -106,7 +106,9 @@ async function load(){
     $('meta').textContent='المنصة كتجهز…';return;
   }
   try{
-    const r=await fetch(DATABASE_URL.replace(/\/+$/,'')+'/standings.json',{cache:'no-store'});
+    const t=new URLSearchParams(location.search).get('t');
+    const path=(t&&/^[A-Za-z0-9_-]+$/.test(t))?'/tournaments/'+encodeURIComponent(t)+'/standings.json':'/standings.json';
+    const r=await fetch(DATABASE_URL.replace(/\/+$/,'')+path,{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);
     data=await r.json();
     if(!mode)mode=(data&&data.currentMode)||'squad';
