@@ -114,15 +114,15 @@ function render(){
   let h='';
   if(rows.length>=3){
     const order=[rows[1],rows[0],rows[2]], cls=['','first',''], md=['🥈','🥇','🥉'];
-    h+='<div class="podium">'+order.map((r,i)=>'<div class="pod '+cls[i]+'"><div class="medal">'+md[i]+'</div><div class="nm">'+esc(r.name)+'</div><div class="pt">'+r.total+'</div><div class="note" style="margin:0">نقطة</div></div>').join('')+'</div>';
+    h+='<div class="podium">'+order.map((r,i)=>'<div class="pod '+cls[i]+'"><div class="medal">'+md[i]+'</div><div class="nm">'+esc(r.name)+'</div><div class="pt">'+esc(r.total)+'</div><div class="note" style="margin:0">نقطة</div></div>').join('')+'</div>';
   }
   if(mode==='cs'){
     h+='<table><thead><tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>جولات</th><th>الفارق</th><th>النقاط</th></tr></thead><tbody>'
-      +rows.map((r,i)=>'<tr><td class="rank">'+(medals[i]||(i+1))+'</td><td class="tname">'+esc(r.name)+'</td><td>'+r.played+'</td><td>'+r.w+'</td><td>'+r.dr+'</td><td>'+r.l+'</td><td>'+r.rf+'–'+r.ra+'</td><td>'+(r.diff>0?'+':'')+r.diff+'</td><td class="total">'+r.total+'</td></tr>').join('')
+      +rows.map((r,i)=>'<tr><td class="rank">'+(medals[i]||(i+1))+'</td><td class="tname">'+esc(r.name)+'</td><td>'+esc(r.played)+'</td><td>'+esc(r.w)+'</td><td>'+esc(r.dr)+'</td><td>'+esc(r.l)+'</td><td>'+esc(r.rf)+'–'+esc(r.ra)+'</td><td>'+(r.diff>0?'+':'')+esc(r.diff)+'</td><td class="total">'+esc(r.total)+'</td></tr>').join('')
       +'</tbody></table>';
   }else{
     h+='<table><thead><tr><th>#</th><th style="text-align:right">الاسم</th><th>Booyah</th><th>نقاط الترتيب</th><th>القتلات</th><th>المجموع</th></tr></thead><tbody>'
-      +rows.map((r,i)=>'<tr><td class="rank">'+(medals[i]||(i+1))+'</td><td class="tname">'+esc(r.name)+'</td><td>'+r.booyah+'</td><td>'+r.place+'</td><td>'+r.kills+'</td><td class="total">'+r.total+'</td></tr>').join('')
+      +rows.map((r,i)=>'<tr><td class="rank">'+(medals[i]||(i+1))+'</td><td class="tname">'+esc(r.name)+'</td><td>'+esc(r.booyah)+'</td><td>'+esc(r.place)+'</td><td>'+esc(r.kills)+'</td><td class="total">'+esc(r.total)+'</td></tr>').join('')
       +'</tbody></table>';
   }
   box.innerHTML=h;
